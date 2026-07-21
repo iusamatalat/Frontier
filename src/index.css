@@ -1,0 +1,329 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FRONTIER TELEMED — Design System
+   A Frontier Biomed digital platform
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── CSS Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  background: transparent;
+  color: #FFFFFF;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── CSS Custom Properties (Design Tokens) ── */
+:root {
+  /* Primary Palette */
+  --deep-teal: #011A24;
+  --pacific-teal: #0D717B;
+  --pure-white: #FFFFFF;
+  --coral-blush: #F7E1D9;
+
+  /* Extended Teal */
+  --teal-900: #011A24;
+  --teal-800: #052D3A;
+  --teal-700: #0A4050;
+  --teal-600: #0D5566;
+  --teal-500: #0D717B;
+  --teal-400: #1A8F9A;
+  --teal-300: #3BB0B8;
+  --teal-200: #7FD3D9;
+  --teal-100: #C0ECF0;
+  --teal-50: #E8F7F8;
+
+  /* Coral Extended */
+  --coral-100: #FDF6F3;
+  --coral-200: #F7E1D9;
+  --coral-300: #F2C8B8;
+  --coral-400: #E8A48F;
+
+  /* Neutrals */
+  --neutral-950: #0A0F12;
+  --neutral-900: #1A2329;
+  --neutral-800: #2B3840;
+  --neutral-700: #3E4F5A;
+  --neutral-600: #546873;
+  --neutral-500: #6B818C;
+  --neutral-400: #8FA3AD;
+  --neutral-300: #B4C5CC;
+  --neutral-200: #D6E1E5;
+  --neutral-100: #EDF2F4;
+  --neutral-50: #F6F8F9;
+
+  /* Clinical Status */
+  --status-normal: #2A9D8F;
+  --status-normal-bg: rgba(42, 157, 143, 0.08);
+  --status-review: #C4962C;
+  --status-review-bg: rgba(196, 150, 44, 0.08);
+  --status-high: #C4563A;
+  --status-high-bg: rgba(196, 86, 58, 0.08);
+  --status-info: #4A90B8;
+  --status-info-bg: rgba(74, 144, 184, 0.08);
+  --status-ai: #7C6DAF;
+  --status-ai-bg: rgba(124, 109, 175, 0.08);
+  --status-completed: #0D717B;
+  --status-completed-bg: rgba(13, 113, 123, 0.08);
+
+  /* Chart Colors */
+  --chart-primary: #0D717B;
+  --chart-secondary: #3BB0B8;
+  --chart-tertiary: #7C6DAF;
+  --chart-quaternary: #C4962C;
+  --chart-range: rgba(13, 113, 123, 0.08);
+
+  /* Typography */
+  --font-primary: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Type Scale */
+  --text-display: 72px;
+  --text-page-title: 48px;
+  --text-section: 36px;
+  --text-subheading: 24px;
+  --text-callout: 18px;
+  --text-body: 16px;
+  --text-supporting: 12px;
+  --text-micro: 11px;
+
+  /* Spacing (8px system) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(1, 26, 36, 0.04);
+  --shadow-md: 0 4px 12px rgba(1, 26, 36, 0.06);
+  --shadow-lg: 0 8px 24px rgba(1, 26, 36, 0.08);
+  --shadow-xl: 0 16px 48px rgba(1, 26, 36, 0.10);
+  --shadow-glass: 0 8px 32px rgba(1, 26, 36, 0.12);
+
+  /* Glass — Dark */
+  --glass-dark-bg: rgba(255, 255, 255, 0.08);
+  --glass-dark-border: 1px solid rgba(255, 255, 255, 0.14);
+  --glass-dark-blur: blur(24px);
+
+  /* Glass — Light */
+  --glass-light-bg: rgba(255, 255, 255, 0.76);
+  --glass-light-border: 1px solid rgba(1, 26, 36, 0.08);
+  --glass-light-blur: blur(20px);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-page: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 64px;
+  --max-content: 1440px;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neutral-300);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neutral-400);
+}
+
+/* ── Typography Utilities ── */
+.font-primary { font-family: var(--font-primary); }
+.font-editorial { font-family: var(--font-editorial); }
+.font-mono { font-family: var(--font-mono); }
+
+.text-display { font-size: var(--text-display); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+.text-page-title { font-size: var(--text-page-title); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.text-section { font-size: var(--text-section); font-weight: 600; line-height: 1.2; }
+.text-subheading { font-size: var(--text-subheading); font-weight: 600; line-height: 1.3; }
+.text-callout { font-size: var(--text-callout); font-weight: 500; line-height: 1.4; }
+.text-body { font-size: var(--text-body); font-weight: 400; line-height: 1.6; }
+.text-supporting { font-size: var(--text-supporting); font-weight: 400; line-height: 1.5; color: var(--neutral-500); }
+.text-micro { font-size: var(--text-micro); font-weight: 400; line-height: 1.4; color: var(--neutral-500); }
+
+/* ── Selection ── */
+::selection {
+  background: rgba(13, 113, 123, 0.2);
+  color: var(--deep-teal);
+}
+
+/* ── Focus ── */
+*:focus-visible {
+  outline: 2px solid var(--pacific-teal);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Links ── */
+a {
+  color: var(--pacific-teal);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--teal-400);
+}
+
+/* ── Keyframe Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes connectionPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.2; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes checkmark {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+/* ── Skeleton Loading ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--neutral-100) 25%, var(--neutral-50) 50%, var(--neutral-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Animation Classes ── */
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-base) both;
+}
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) both;
+}
+.animate-scale-in {
+  animation: scaleIn var(--transition-base) both;
+}
+.animate-slide-right {
+  animation: slideInRight var(--transition-base) both;
+}
+
+/* Stagger delays */
+.delay-1 { animation-delay: 50ms; }
+.delay-2 { animation-delay: 100ms; }
+.delay-3 { animation-delay: 150ms; }
+.delay-4 { animation-delay: 200ms; }
+.delay-5 { animation-delay: 250ms; }
+.delay-6 { animation-delay: 300ms; }
+.delay-7 { animation-delay: 350ms; }
+.delay-8 { animation-delay: 400ms; }
+
+/* ── Global Scroll Reveal ── */
+.scroll-hidden {
+  opacity: 0 !important;
+  transform: translateY(24px) scale(0.98) !important;
+  animation: none !important;
+  transition: opacity 1200ms ease-out, transform 1200ms cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.scroll-hidden.scroll-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  animation: none !important;
+}
